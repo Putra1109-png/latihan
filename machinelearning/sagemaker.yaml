@@ -1,0 +1,7 @@
+Resources:
+  BasicNotebookInstance:
+    Type: "AWS::SageMaker::NotebookInstance"
+    Properties:
+      InstanceType: "ml.t3.medium"
+      RoleArn: arn:aws:iam::948389889076:role/LabRole
+      NotebookInstanceName: techmart-ml-eastjava-katthuy
