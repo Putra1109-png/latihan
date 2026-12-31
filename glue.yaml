@@ -1,0 +1,33 @@
+Resources:
+  GlueDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput: 
+        Name: techmart_database
+      DatabaseName: techmart_database
+  
+  MyCrawler2:
+    Type: AWS::Glue::Crawler
+    Properties:
+      Name: "techmart-crawler"
+      Role: arn:aws:iam::948389889076:role/LabRole
+      DatabaseName: !Ref GlueDatabase
+      Targets:
+        S3Targets:
+          - Path: s3://techmart-ml-eastjava-katthuy/raw-data/
+      Schedule:
+        ScheduleExpression: "cron(0/10 * * * ? *)"
+  
+  MyJob:
+    Type: AWS::Glue::Job
+    Properties:
+      Command:
+        Name: glueetl
+        ScriptLocation: "s3://techmart-ml-eastjava-katthuy/models/sparks/sparks.py"
+      ExecutionProperty:
+        MaxConcurrentRuns: 2
+      MaxRetries: 0
+      GlueVersion: 5.1
+      Name: techmart-etl-job
+      Role: arn:aws:iam::948389889076:role/LabRole
