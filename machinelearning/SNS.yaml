@@ -1,0 +1,9 @@
+Resources:
+  MySNSTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - Endpoint: aprianputra765@gmail.com
+          Protocol: "email"
+      TopicName: "techmart-sns-eastjava-katthuy"
+          

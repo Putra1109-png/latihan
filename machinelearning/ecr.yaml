@@ -1,0 +1,7 @@
+Resources:
+  MyRepository: 
+    Type: AWS::ECR::Repository
+    Properties: 
+      RepositoryName: "techmart-ecr-eastjava-katthuy"
+      ImageScanningConfiguration: 
+        ScanOnPush: true
